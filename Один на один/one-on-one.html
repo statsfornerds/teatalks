@@ -10,7 +10,19 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
-    
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+    ym(102293358, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/102293358" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
     <style>
         /* ШАГ 2: Логика оранжевого луча за картинкой */
     .popup-avatar-glow-track::before {
@@ -2362,7 +2374,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 status: "Преподаватель РГГУ, ведущая", 
                 img: "host-5.png", 
                 tags: ["Опыт 15+ лет", "Разговорит любого", "С нуля до B1"], 
-                btnHourText: "Занятие 1 час",
+                btnHourText: "1 час / 2 500 р.",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Английский/english.html",
@@ -2373,7 +2385,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 status: "переводчик, ведущий", 
                 img: "rust.jpg", 
                 tags: ["Диалекты", "Учился в США и Англии", "C нуля до B1"], 
-                btnHourText: "Занятие 1 час",
+                btnHourText: "1 час / 2 000 р.",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Английский/english.html",
@@ -2384,7 +2396,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 status: "ведущая", 
                 img: "ksyusha.jpg", 
                 tags: ["Под любые цели", "Будет весело", "C нуля до B1"], 
-                btnHourText: "Занятие 1 час",
+                btnHourText: "1 час / 2 500 р.",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Английский/english.html",
@@ -2397,7 +2409,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 status: "Ведущий из Китая", 
                 img: "jason.jpg", 
                 tags: ["Постановка тонов", "Бизнес-китайский", "Учился в Москве"], 
-                btnHourText: "Консультация 1ч",
+                btnHourText: "1 час / цена обговаривается",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Китайский/chinese.html",
@@ -2409,7 +2421,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 status: "Ведущая", 
                 img: "tanya.jpg", 
                 tags: ["HSK под ключ", "Лайфхаки памяти", "Понимает с полуслова"], 
-                btnHourText: "Занятие 1 час",
+                btnHourText: "1 час / 2 000 р.",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Китайский/chinese.html",
@@ -2487,7 +2499,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     
                     <!-- Левая кнопка: Сохраняет свой родной размер на ПК и сдвигается строго по центру -->
                     <button onclick="openBookingCalendar('${t.name.replace(/'/g, "\\'")}', '${t.img}')" class="btn-book-action" style="background: #1A2356; color: #ffffff; border: 2px solid #1A2356; cursor: pointer !important; padding: 12px 24px !important; min-width: 140px !important; text-align: center !important; flex: ${t.hideStreamBtn ? '0 1 auto' : '1 1 50%'} !important;">
-                        Занятие 1 час
+                        ${t.btnHourText}
                     </button>
                     
                     <!-- Правая кнопка: Выводится на экран только если флага скрытия НЕТ -->
