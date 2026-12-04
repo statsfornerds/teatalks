@@ -24,6 +24,8 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/102293358" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
     <style>
+.payment-section { display: none !important; }
+.tea-bonus-section { display: none !important; }
         /* Базовые сбросы стилей */
         * {
             box-sizing: border-box;
@@ -65,6 +67,18 @@
             filter: blur(100px);
             border-radius: 50%;
             z-index: -2;
+        }
+
+        /* Бежевая клякса из Figma */
+        .bg-decor-right-shape {
+            position: absolute;
+            right: 0;
+            top: 0; 
+            width: 50%;
+            height: 900px; 
+            background: url('bg-shape-sp-red.svg') no-repeat right top;
+            background-size: contain;
+            z-index: -1; 
         }
 
         /* Контейнер для центрирования контента */
@@ -574,17 +588,6 @@
                 display: flex !important;
             }
 
-            .butterflies-gif,
-            img[alt="Китайский декор"],
-            img[src="butterflies.gif"],
-            img[src="lanterns.gif"] {
-                display: none !important;
-                visibility: hidden !important;
-                opacity: 0 !important;
-                width: 0 !important;
-                height: 0 !important;
-            }
-
             .slide-item {
                 flex-direction: column-reverse !important;
                 text-align: center;
@@ -606,7 +609,7 @@
                 height: auto !important;
             }
 
-            .hero-image-box img[alt="Таня"] {
+            .hero-image-box img[alt="Юля"] {
                 width: 100% !important;
                 max-width: 260px !important;
                 height: auto !important;
@@ -1493,8 +1496,6 @@
             display: block;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             margin-top: 60px !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
         }
 
         .footer-container {
@@ -1633,7 +1634,7 @@
             color: #FF7D44 !important; /* Текст плавно горит оранжевым */
         }
 
-        /* АДАПТИВ ПОД МОБИЛКИ */
+       /* АДАПТИВ ПОД МОБИЛКИ */
         @media (max-width: 768px) {
             .footer-section {
                 padding: 45px 20px 40px 20px !important;
@@ -2087,9 +2088,348 @@
                 padding-bottom: 20px !important; 
             }
         }
+    /* ИСПРАВЛЕНО: Превращаем блок "Мы в соцсетях" в летающий горизонтальный слайдер на смартфонах */
+    @media (max-width: 768px) {
+        /* Включаем контейнеру режим бесконечной горизонтальной прокрутки */
+        .video-grid {
+            display: flex !important; /* Выстраиваем карточки в одну линию на мобилках */
+            flex-direction: row !important;
+            overflow-x: auto !important; /* Разрешаем свайп пальцем влево-вправо */
+            scroll-behavior: smooth !important; /* Делаем докрутку плавной */
+            -webkit-overflow-scrolling: touch !important; /* Включаем ультра-плавный "резиновый" скролл на Айфонах */
+            gap: 15px !important; /* Устанавливаем аккуратное расстояние между роликами */
+            padding-left: 20px !important; /* Красивый отступ слева, чтобы карточка не липла к краю экрана */
+            padding-right: 20px !important; /* Отступ справа, чтобы последний ролик дышал */
+            padding-bottom: 15px !important; /* Защитная подушка под карточками */
+        }
 
+        /* Полностью прячем уродливые стандартные полосы прокрутки (скроллбары) */
+        .video-grid::-webkit-scrollbar {
+            display: none !important; /* Для Chrome, Safari и мобильных браузеров */
+        }
+        .video-grid {
+            -ms-overflow-style: none !important;  /* Для старых браузеров */
+            scrollbar-width: none !important;  /* Для Firefox */
+        }
 
-           </style>
+        /* Задаем карточкам фиксированную жесткую ширину, чтобы их не плющило в кашу */
+        .video-card {
+            flex: 0 0 260px !important; /* Каждая карточка будет шириной ровно 260px и не сожмется */
+            margin: 0 !important; /* Сбрасываем лишние десктопные маргины */
+        }
+    }
+    /* ==========================================================================
+   БЛОК: ПОДАРОК ОТ ОСНОВАТЕЛЯ — 2 ГАЙДА (УНИКАЛЬНЫЕ КЛАССЫ, БЕЗ КОНФЛИКТОВ)
+   ========================================================================== */
+.tea-bonus-section {
+    padding: 40px 0;
+    width: 100%;
+    display: block;
+}
+
+.tea-bonus-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* СТОПКА ОБЛОЖЕК СЛЕВА */
+.tea-bonus-covers {
+    position: relative;
+    width: 200px;
+    height: 260px;
+    flex-shrink: 0;
+}
+
+.tea-bonus-cover {
+    position: absolute;
+    width: 150px;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tea-bonus-cover:hover {
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Задняя обложка — повёрнута против часовой, в левом верхнем углу */
+.tea-bonus-cover--back {
+    top: 0;
+    left: 0;
+    transform: rotate(-8deg);
+    z-index: 1;
+}
+
+.tea-bonus-cover--back:hover {
+    transform: rotate(-8deg) translateY(-4px);
+}
+
+/* Передняя обложка — поверх, повёрнута по часовой, со сдвигом вправо-вниз */
+.tea-bonus-cover--front {
+    top: 25px;
+    left: 35px;
+    transform: rotate(5deg);
+    z-index: 2;
+}
+
+.tea-bonus-cover--front:hover {
+    transform: rotate(5deg) translateY(-4px);
+}
+
+.tea-bonus-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tea-bonus-cover-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 12px;
+    background: linear-gradient(0deg, rgba(26, 35, 86, 0.92) 0%, rgba(26, 35, 86, 0) 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+/* ТЕКСТ СПРАВА */
+.tea-bonus-text {
+    flex: 1;
+}
+
+.tea-bonus-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF7D44;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.tea-bonus-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1A2356;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.tea-bonus-title span {
+    color: #FCD201;
+}
+
+.tea-bonus-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5E6282;
+    font-weight: 500;
+    margin: 0 0 20px 0;
+}
+
+.tea-bonus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tea-bonus-list-item {
+    margin: 0;
+}
+
+.tea-bonus-list-item h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1A2356;
+    margin: 0 0 4px 0;
+}
+
+.tea-bonus-list-item p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5E6282;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* АДАПТИВ ПОД МОБИЛКИ */
+@media (max-width: 768px) {
+    .tea-bonus-section {
+        padding: 30px 0 !important;
+    }
+    .tea-bonus-container {
+        flex-direction: column !important;
+        gap: 30px !important;
+        text-align: center;
+    }
+    .tea-bonus-covers {
+        width: 180px;
+        height: 240px;
+        margin: 0 auto;
+    }
+    .tea-bonus-cover {
+        width: 130px;
+        height: 175px;
+    }
+    .tea-bonus-cover--front {
+        top: 20px;
+        left: 30px;
+    }
+    .tea-bonus-title {
+        font-size: 26px !important;
+    }
+    .tea-bonus-list-item {
+        text-align: left;
+    }
+}
+<style>
+@media (max-width: 768px) {
+    /* Уменьшаем отступы секции */
+    .payment-section {
+        padding: 30px 0 !important;
+    }
+    
+    /* Уменьшаем заголовок */
+    .payment-section h2[style*="42px"] {
+        font-size: 24px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    /* Уменьшаем текст описания */
+    .payment-section p[style*="16px"] {
+        font-size: 13px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    /* Уменьшаем логотипы платежных систем */
+    .payment-section div[style*="margin-bottom: 25px"] span {
+        font-size: 13px !important;
+    }
+    
+    /* Таймер: перестраиваем в сетку 2x2 */
+    .payment-section div[style*="gap: 15px"][style*="flex-wrap"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        max-width: 260px !important;
+    }
+    
+    /* Уменьшаем блоки таймера */
+    .payment-section div[style*="padding: 20px 15px"] {
+        padding: 10px 6px !important;
+        min-width: auto !important;
+    }
+    
+    /* Уменьшаем цифры таймера */
+    .payment-section span[style*="48px"] {
+        font-size: 24px !important;
+    }
+    
+    /* Уменьшаем подписи таймера */
+    .payment-section span[style*="13px"] {
+        font-size: 10px !important;
+    }
+    
+    /* ГЛАВНОЕ ИСПРАВЛЕНИЕ: Правая колонка с формой */
+    .payment-section div[style*="400px"] {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Уменьшаем оранжевую карточку */
+    .payment-section div[style*="linear-gradient"] {
+        padding: 20px 15px !important;
+    }
+    
+    /* Уменьшаем цену */
+    .payment-section div[style*="36px"][style*="800"] {
+        font-size: 22px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    /* Уменьшаем поле ввода */
+    .payment-section input#customerEmail {
+        padding: 12px 14px !important;
+        font-size: 13px !important;
+    }
+    
+    /* Уменьшаем кнопку */
+    .payment-section button#payButton {
+        padding: 14px !important;
+        font-size: 14px !important;
+    }
+    
+    /* Уменьшаем текст согласия */
+    .payment-section div[style*="12px"][style*="1.6"] {
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-section {
+        padding: 20px 0 !important;
+    }
+    
+    .payment-section h2[style*="42px"] {
+        font-size: 20px !important;
+    }
+    
+    .payment-section div[style*="400px"] {
+        padding: 0 5px !important;
+    }
+    
+    .payment-section div[style*="linear-gradient"] {
+        padding: 18px 12px !important;
+    }
+    
+    .payment-section div[style*="36px"][style*="800"] {
+        font-size: 20px !important;
+    }
+}
+/* Таймер в одну строку на мобилках */
+@media (max-width: 768px) {
+    .payment-section div[style*="display: flex"][style*="gap: 15px"][style*="flex-wrap"] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        max-width: 100% !important;
+        justify-content: space-between !important;
+    }
+    
+    .payment-section div[style*="background: #ffffff"][style*="padding: 20px 15px"] {
+        padding: 12px 6px !important;
+        min-width: auto !important;
+        flex: 1 !important;
+    }
+    
+    .payment-section div[style*="background: #ffffff"] span[style*="font-size: 48px"] {
+        font-size: 24px !important;
+    }
+    
+    .payment-section div[style*="background: #ffffff"] span[style*="font-size: 13px"] {
+        font-size: 10px !important;
+    }
+}
+</style>
 </head>
 <body>
 
@@ -2110,17 +2450,14 @@
     Английский
 </a>
                 <a href="../Китайский/chinese.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
-    <img src="cn.svg" alt="Китай" class="nav-flag-icon" style="width: 18px; height: auto; display: block;">
-    Китайский
-</a>
+                    <img src="../Китайский/cn.svg" alt="Китай" class="nav-flag-icon" style="width: 18px; height: auto; display: block;">
+                    Китайский
+                </a>
                 <a href="../Японский/japanese.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
-                    <img src="../Японский/jp.svg" alt="Япония" class="nav-flag-icon" style="width: 18px; height: auto; display: block;">
+                    <img src="jp.svg" alt="Япония" class="nav-flag-icon" style="width: 18px; height: auto; display: block;">
                     Японский
                 </a>
-                <a href="../Испанский/spanish.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
-                    <img src="../Испанский/es.svg" alt="Испания" class="nav-flag-icon" style="width: 18px; height: auto; display: block;">
-                    Испанский
-                </a> 
+                <a href="#" class="nav-link"><img src="es.svg" alt="Испания" class="nav-flag"> Испанский</a>
                 <a href="../Один на один/one-on-one.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
     Один на один
 </a>
@@ -2138,17 +2475,14 @@
     Английский
 </a>
                 <a href="../Китайский/chinese.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
-    <img src="cn.svg" alt="Китай" class="nav-flag-icon" style="width: 18px; height: auto; display: block;">
+    <img src="cn.svg" alt="Китай" class="nav-flag-icon" style="width: 24px; height: auto; display: block;">
     Китайский
 </a>
                 <a href="../Японский/japanese.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
     <img src="jp.svg" alt="Япония" class="nav-flag-icon" style="width: 24px; height: auto; display: block;">
     Японский
 </a>
-                <a href="../Испанский/spanish.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
-    <img src="es.svg" alt="Испания" class="nav-flag-icon" style="width: 24px; height: auto; display: block;">
-    Испанский
-</a>
+<a href="#" class="nav-link"><img src="es.svg" alt="Испания" class="nav-flag"> Испанский</a>
                 <a href="../Один на один/one-on-one.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
     Один на один
 </a>
@@ -2162,90 +2496,577 @@
 
         </header>
 
-    <!-- ==========================================================================
-         ИСПРАВЛЕННЫЙ БЛОК-ЗАГЛУШКА (ЗЕЛЕНЫЙ СТИЛЬ + ОТСТУПЫ + МОБИЛЬНЫЙ АДАПТИВ)
-         ========================================================================== -->
-    <main class="spanish-coming-soon" style="flex: 1 0 auto !important; padding: 140px 0 100px 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
-        <div style="width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+        <!-- Контейнер слайдера -->
+        <div class="slider-section">
+            <div class="slider-window">
+                <div class="slider-track" id="sliderTrack">
+                    
+                    <!-- СЛАЙД 1 (Испанский) -->
+                    <div class="slide-item">
+                        <div class="hero-content">
+                            <span class="badge">старт в начале 2027</span>
+                            <h1 class="hero-title">
+                                <span>Испанский</span><br>с душой
+                            </h1>
+                            <p class="hero-description">
+                                24 часа практики, эмоций и страсти. Испанский позволяет говорить громко, открыто и даже с надрывом, но в удовольствие. С опытной ведущей Юлей Янушко он откроется для тебя по-новому. Забронируй место через лист ожидания:
+                            </p>
+                            <div class="cta-buttons">
+                                <button class="btn-primary" onclick="openWaitlistModal('Юля Янушко', 'julia.jpg', 'Испанский')">Записаться</button>
+                            </div>
+                        </div>
+                        <div class="hero-image-box">
+                            <img src="julia.png" alt="Юля" style="width: 100% !important; max-width: 420px !important; height: auto !important; display: block !important; object-fit: contain !important; opacity: 1 !important;">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==========================================================================
+     РАЗДЕЛ: ИСПАНСКИЙ ИНТЕРАКТИВНЫЙ КАЛЕНДАРЬ С БЫКОМ И ПОБЕГАМИ
+     ========================================================================== -->
+<section class="china-calendar-section" style="padding: 80px 0; background: transparent !important; font-family: 'Inter', system-ui, sans-serif;">
+    <div style="width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+        
+        <!-- Большой заголовок блока в твоем оригинальном стиле -->
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 44px; font-weight: 800; color: #1A2356; margin: 0 0 12px 0; letter-spacing: -1px;">
+                Календарь <span style="color: #B22222;">сытого быка</span>
+            </h2>
+            <p style="font-size: 16px; color: #5E6282; font-weight: 500; margin: 0;">Как только бык съест всю траву, поток начнется.</p>
+        </div>
+
+        <!-- ДВУХКОЛОННАЯ СЕТКА (Копия оригинальной японской структуры) -->
+        <div style="display: flex; gap: 30px; align-items: stretch; flex-wrap: wrap; width: 100%;">
             
-            <div class="coming-soon-card" style="background: #ffffff; border-radius: 32px; padding: 60px 80px; box-shadow: 0px 20px 50px rgba(26, 35, 86, 0.03); border: 1px solid rgba(26, 35, 86, 0.02); text-align: center; max-width: 600px; margin: 0 auto; width: 100%; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif;">
+            <!-- ЛЕВАЯ КОЛОНКА: Большая атмосферная иллюстрация -->
+            <div style="flex: 1 1 600px; position: relative; border-radius: 32px; overflow: hidden; box-shadow: 0 20px 45px rgba(26, 35, 86, 0.04); min-height: 400px; background-color: #ffffff;">
                 
-                <!-- ИСПРАВЛЕНО: Свежий зеленый неоновый индикатор "COMING SOON" -->
-                <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.08); color: #10B981; padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 25px;">
-                    <!-- Пульсирующая зеленая неоновая точка -->
-                    <span style="width: 8px; height: 8px; background-color: #10B981; border-radius: 50%; display: inline-block; box-shadow: 0 0 10px #10B981;"></span>
-                    Coming Soon
+                <!-- Атмосферный испанский задник (Замени на свою иллюстрацию стены/гор, когда отрисуешь) -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #FFF5F5 0%, #FFF8F0 100%); z-index: 1;"></div>
+                
+                <!-- Контейнер для панды и парящих побегов -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;">
+                    
+                    <!-- Большая интерактивная панда -->
+                    <div id="main-panda-char" style="font-size: 130px; line-height: 1; animation: panda-float 4s ease-in-out infinite; user-select: none;">🐂</div>
+                    
+                                    <!-- Бамбуковая корзина-пароварка -->
+                    <div class="panda-plate" style="background: #E6C594; border-radius: 50%; width: 340px; height: 60px; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 15px 30px rgba(139,69,19,0.18); border-bottom: 6px solid #CD9A62; overflow: visible !important;">
+                        <!-- ИСПРАВЛЕНО: Прямая стопка рядов и точная высота посадки на тарелку -->
+                        <div id="plate-dumplings" style="position: absolute; top: -40px; display: flex; flex-direction: column; align-items: center; width: 100%; gap: 0px; overflow: visible !important;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: Дорогая белая карточка статуса -->
+            <div style="flex: 0 1 400px; background: #ffffff; border-radius: 32px; padding: 45px 40px; box-shadow: 0 25px 60px rgba(26, 35, 86, 0.04); border: 1px solid rgba(26, 35, 86, 0.01); display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 400px; width: 100%;">
+                
+                <h3 style="font-size: 20px; font-weight: 800; color: #1A2356; margin-top: 0; margin-bottom: 25px;">Статус потока</h3>
+                
+                <!-- Огромная цифра оставшихся побегов -->
+                <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 25px;">
+                    <span id="dumplings-big-num" style="font-size: 72px; font-weight: 900; color: #1A2356; line-height: 0.9; letter-spacing: -2px;">0</span>
+                    <span style="font-size: 13px; font-weight: 800; color: #5E6282; letter-spacing: 1px; text-transform: uppercase;">побегов осталось</span>
                 </div>
                 
-                <!-- Испанский заголовок -->
-                <h1 class="coming-soon-title" style="font-size: 42px; font-weight: 800; color: #1A2356; margin-top: 0; margin-bottom: 20px; letter-spacing: -0.5px; line-height: 1.2;">¡Hola!<br>Испанский в разработке</h1>
+                <!-- Юридически выверенный художественный текст -->
+                <p style="font-size: 15px; line-height: 1.7; color: #5E6282; font-weight: 500; margin-top: 0; margin-bottom: 35px;">
+                    Каждый день бычок съедает по одному сочному побегу. Это символизирует уходящее время до старта курса. Закрепи за собой место до того, как поле опустеет!
+                </p>
                 
-                <!-- Текст -->
-                <p style="font-size: 16px; line-height: 1.7; color: #5E6282; font-weight: 500; margin-bottom: 35px; text-align: center;">Мы вовсю готовим огненный языковой поток в нашем фирменном формате Edutainment. Пылкая культура, сочный визуал и полное погружение уже совсем близко!</p>
-                
-                <!-- Кнопка возврата -->
-                <a href="../index.html" style="display: inline-flex; align-items: center; justify-content: center; background: #1A2356; color: #ffffff; font-size: 15px; font-weight: 600; padding: 16px 32px; border-radius: 16px; text-decoration: none; box-shadow: 0px 10px 25px rgba(26, 35, 86, 0.15); transition: all 0.2s ease;">На главную</a>
-                
+                <!-- Строка точного таймера внизу -->
+                <div style="font-size: 15px; font-weight: 700; color: #5E6282; border-top: 1px solid rgba(26, 35, 86, 0.06); padding-top: 25px;">
+                    До запуска осталось: <span id="china-exact-timer" style="color: #B22222; font-variant-numeric: tabular-nums;">0д : 0ч : 0м</span>
+                </div>
+
             </div>
 
         </div>
-    </main>
+    </div>
+</section>
 
-    <!-- ЖЕЛЕЗОБЕТОННЫЙ АДАПТИВ ДЛЯ КАРТОЧКИ: Пропиши эти стили в тег <style> вверху файла, если там есть место, либо оставь прямо тут — браузер съест без проблем -->
-    <style>
-                        @media (max-width: 1024px) {
-            /* 1. Полностью обнуляем родительский контейнер, чтобы он не мешал */
-            main { 
-                padding: 0 !important; 
-                margin: 0 !important;
-                display: block !important;
-                height: auto !important;
-                min-height: 0 !important;
-            }
-            
-            /* 2. ХАКЕРСКИЙ ФИКС: Вырываем карточку из потока и крепим жестко под шапку */
-            .coming-soon-card { 
-                position: relative !important;
-                /* Отрицательный маргин огромного масштаба, который перебьет любой флекс-центр */
-                margin: -260px auto 40px auto !important; 
-                
-                width: calc(100% - 40px) !important; 
-                max-width: 340px !important; 
-                padding: 35px 20px !important; 
-                border-radius: 24px !important; 
-                box-sizing: border-box !important;
-                z-index: 5 !important;
-            }
-            
-            .coming-soon-title { 
-                font-size: 28px !important; 
-            }
+<!-- Уникальные стили парения панды -->
+<style>
+.video-section { display: none !important; }
+    @keyframes panda-float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-12px) scale(1.02); }
+    }
+    @keyframes panda-bite {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.15) translateY(-10px); font-size: 140px; }
+        100% { transform: scale(1); }
+    }
+            .single-dumpling {
+        font-size: 26px !important; /* Сделали побеги по-настоящему большими */
+        width: 26px !important;
+        height: 26px !important;
+        line-height: 1 !important;
+        
+        /* МАГИЯ ПИРАМИДЫ: Намертво стягиваем побеги со всех сторон, накладывая друг на друга */
+        margin: -6px -3px !important; 
+        
+        user-select: none;
+        display: inline-block;
+        position: relative;
+        z-index: 10;
+        transition: all 0.5s ease;
+    }
+        /* ИСПРАВЛЕНО ДЛЯ МОБИЛОК: Сажаем пирамиду четко на поверхность урезанной тарелки */
+    @media (max-width: 768px) {
+        .panda-plate {
+            width: 260px !important;
+            height: 45px !important;
         }
-    </style>
-   
+        
+        #plate-dumplings {
+            transform: translateX(-50%) scale(0.76) !important;
+            /* ИСПРАВЛЕНО: Подняли горку выше, чтобы она не проваливалась сквозь стол */
+            top: -52px !important; 
+        }
+    }
+
+</style>
+
+        <!-- ==========================================================================
+             4. КРЕАТИВНЫЙ БЛОК: ПРОГРАММА ОБУЧЕНИЯ
+             ========================================================================== -->
+        <section class="program-section">
+            <h2 class="program-title">Что тебя ждет <span>в потоке</span></h2>
+            <div class="program-grid">
+                <div class="program-card">
+                    <div class="program-num">01</div>
+                    <h3>Сообщество</h3>
+                    <p>Люди из разных точек мира одного уровня с тобой, с которыми можно обсуждать любые интересующие темы по испанскому онлайн.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-num">02</div>
+                    <h3>Plus vibe</h3>
+                    <p>Учимся знакомиться, шутить, заказывать не острую еду и понимать дорамы в оригинале на живых примерах. Это не обучение, это edutainment.</p>
+                </div>
+                <div class="program-card">
+                    <div class="program-num">03</div>
+                    <h3>Опытная ведущая</h3>
+                    <p>Юля задаст вектор встреч, поделится накопленным международным опытом и разберет любой спорный вопрос по языку с точки зрения своих знаний. А еще поможет тебе раскрыть языковой потенциал.</p>
+                </div>
+            </div>
+        </section>
+
+                           <!-- ==========================================================================
+     БЛОК: ПОДАРОК ОТ ОСНОВАТЕЛЯ — 2 ГАЙДА (КОМПАКТНЫЙ, ОБЛОЖКИ СЛЕВА)
+     ========================================================================== -->
+<section class="tea-bonus-section">
+    <div class="tea-bonus-container">
+        
+        <!-- СЛЕВА: СТОПКА ОБЛОЖЕК -->
+        <div class="tea-bonus-covers">
+            <div class="tea-bonus-cover tea-bonus-cover--back">
+                <img src="tanya3.jpg" alt="Гайд по Шанхаю" class="tea-bonus-cover-img" onerror="this.src='julia.jpg';">
+                <div class="tea-bonus-cover-label">Шанхай</div>
+            </div>
+            <div class="tea-bonus-cover tea-bonus-cover--front">
+                <img src="hk.jpg" alt="Гайд по Гонконгу" class="tea-bonus-cover-img" onerror="this.src='julia.jpg';">
+                <div class="tea-bonus-cover-label">Гонконг</div>
             </div>
         </div>
-    </main>
 
-</div></div>
+        <!-- СПРАВА: ТЕКСТ -->
+        <div class="tea-bonus-text">
+            <span class="tea-bonus-badge">🎁 от основателя Tea</span>
+            <h2 class="tea-bonus-title">2 гайда <span>в подарок</span></h2>
+            <p class="tea-bonus-desc">
+                При покупке потока ты получишь авторские гайды от Никиты Тамбовцева — основателя Tea. 
+                Личный опыт, скрытые места и инсайты, которых нет в интернете.
+            </p>
+            
+            <div class="tea-bonus-list">
+                <div class="tea-bonus-list-item">
+                    <h4>Шанхай</h4>
+                    <p>Где есть, что смотреть и как не попасть в туристические ловушки</p>
+                </div>
+                <div class="tea-bonus-list-item">
+                    <h4>Гонконг</h4>
+                    <p>Секретные локации, локальная еда и лайфхаки для первого визита</p>
+                </div>
+            </div>
+        </div>
 
+    </div>
+</section>
+
+<!-- ==========================================================================
+РАЗДЕЛ: ОПЛАТА ПОТОКА С ЮЛЕЙ (ДВУХКОЛОНОЧНЫЙ + Т-БАНК)
+========================================================================== -->
+<section class="payment-section" style="padding: 80px 0; background: transparent !important; font-family: 'Poppins', sans-serif;">
+    <div style="width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+        <!-- ДВУХКОЛОНОЧНЫЙ КОНТЕЙНЕР -->
+        <div style="display: flex !important; gap: 40px !important; align-items: flex-start !important; flex-wrap: wrap !important; width: 100% !important;">
+            <!-- ЛЕВАЯ КОЛОНКА: Текст + таймер -->
+            <div style="flex: 1 !important; min-width: 320px !important;">
+                <!-- Логотипы платежных систем -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;">
+                    <img src="tbank.svg" alt="T-Bank" style="height: 28px; width: auto; display: block; object-fit: contain;">
+                    <img src="mastercard.svg" alt="Mastercard" style="height: 28px; width: auto; display: block; object-fit: contain;">
+                    <img src="visa.svg" alt="Visa" style="height: 16px; width: auto; display: block; object-fit: contain;">
+                    <img src="mir.svg" alt="Мир" style="height: 20px; width: auto; display: block; object-fit: contain;">
+                </div>
+                <!-- Заголовок -->
+                <h2 style="font-size: 42px; font-weight: 800; color: #1A2356; margin: 0 0 20px 0; line-height: 1.2; letter-spacing: -1px;">
+                    Набор на 1 поток с Юлей открыт
+                </h2>
+                <!-- Описание -->
+                <p style="font-size: 16px; line-height: 1.7; color: #5E6282; margin-bottom: 20px;">
+                    Успей забрать 1 из 20 мест и открой для себя удивительный мир испанского. Можно платить Долями или сразу всю сумму.
+                </p>
+                <p style="font-size: 16px; line-height: 1.7; color: #5E6282; margin-bottom: 40px;">
+                    После оплаты направим тебе письмо с порядком действий на почту.
+                </p>
+                <!-- Таймер -->
+                <div style="font-size: 16px; color: #5E6282; margin-bottom: 15px;">До окончания набора:</div>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <div style="background: #ffffff; padding: 20px 15px; border-radius: 16px; text-align: center; min-width: 80px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                        <span id="pay-days" style="font-size: 48px; font-weight: 900; color: #1A2356; line-height: 1; display: block;">00</span>
+                        <span style="font-size: 13px; color: #888; margin-top: 5px; display: block;">дней</span>
+                    </div>
+                    <div style="background: #ffffff; padding: 20px 15px; border-radius: 16px; text-align: center; min-width: 80px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                        <span id="pay-hours" style="font-size: 48px; font-weight: 900; color: #1A2356; line-height: 1; display: block;">00</span>
+                        <span style="font-size: 13px; color: #888; margin-top: 5px; display: block;">часов</span>
+                    </div>
+                    <div style="background: #ffffff; padding: 20px 15px; border-radius: 16px; text-align: center; min-width: 80px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                        <span id="pay-minutes" style="font-size: 48px; font-weight: 900; color: #1A2356; line-height: 1; display: block;">00</span>
+                        <span style="font-size: 13px; color: #888; margin-top: 5px; display: block;">минут</span>
+                    </div>
+                    <div style="background: #ffffff; padding: 20px 15px; border-radius: 16px; text-align: center; min-width: 80px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                        <span id="pay-seconds" style="font-size: 48px; font-weight: 900; color: #1A2356; line-height: 1; display: block;">00</span>
+                        <span style="font-size: 13px; color: #888; margin-top: 5px; display: block;">секунд</span>
+                    </div>
+                </div>
+            </div>
+            <!-- ПРАВАЯ КОЛОНКА: Оранжевая форма оплаты -->
+            <div style="flex: 0 0 400px !important; max-width: 400px !important;">
+                <div style="background: linear-gradient(135deg, #FF9A58 0%, #FFD200 100%); border-radius: 24px; padding: 35px; box-shadow: 0 20px 60px rgba(255, 154, 88, 0.3); color: white;">
+                    <div style="font-size: 14px; font-weight: 500; opacity: 0.9; margin-bottom: 10px;">Купить место в потоке</div>
+                    <div style="font-size: 36px; font-weight: 800; margin-bottom: 30px;">6 600 ₽</div>
+                    <form id="paymentForm" onsubmit="initiatePayment(event)">
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 10px; opacity: 0.95;">Напиши e-mail *</label>
+                            <input
+                                type="email"
+                                id="customerEmail"
+                                placeholder="example@mail.com"
+                                required
+                                style="width: 100%; padding: 16px 20px; border: 2px solid rgba(255,255,255,0.3); border-radius: 12px; background: rgba(255,255,255,0.15); color: white; font-size: 16px; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; box-sizing: border-box;"
+                            >
+                        </div>
+                        <button
+                            type="submit"
+                            id="payButton"
+                            style="width: 100%; padding: 18px; background: white; color: #FF9A58; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; margin-bottom: 20px; font-family: 'Poppins', sans-serif;"
+                            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.15)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';"
+                        >
+                            Оплатить
+                        </button>
+                    </form>
+                    <!-- Текст согласия -->
+                    <div style="font-size: 12px; line-height: 1.6; opacity: 0.85; padding-left: 15px; border-left: 3px solid rgba(255,255,255,0.4);">
+                        Нажимая на кнопку, вы даете согласие на обработку своих персональных данных и соглашаетесь с
+                        <a href="../Политика/privacy.html" target="_blank" style="color: white; text-decoration: underline;">политикой конфиденциальности</a>,
+                        <a href="../Оферта/offer.html" target="_blank" style="color: white; text-decoration: underline;">публичной офертой</a>,
+                        <a href="../Правила/rules.html" target="_blank" style="color: white; text-decoration: underline;">правилами использования</a> и
+                        <a href="../Соглашение/agreement.html" target="_blank" style="color: white; text-decoration: underline;">пользовательским соглашением</a>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <!-- ==========================================================================
+             5. КРЕАТИВНЫЙ БЛОК: КУЛЬТУРНЫЕ ОТЗЫВЫ
+             ========================================================================== -->
+        <section class="reviews-section">
+            <h2 class="reviews-title">Ребята <span>уже говорят</span> на испанском</h2>
+            <div class="reviews-grid">
+                <div class="review-bubble">
+                    <div class="review-avatar">🏮</div>
+                    <p class="review-text">«Честно, я думала, что испанский — это только "ола" и "грасиас". Но после потока с Юлей я реально начала понимать "Бумажный дом" без субтитров — это отдельный вид удовольствия. Юля создаёт такую атмосферу, что забываешь, будто учишься: будто с подругой болтаешь за бокалом вина. А ещё она скинула плейлист с латиноамериканской музыкой, и теперь я пою Reggaeton в душе 😂»</p>
+                    <h4 class="review-author">Аня, 26 лет</h4>
+                </div>
+                <div class="review-bubble">
+                    <div class="review-avatar">🥮</div>
+                    <p class="review-text">«Записалась за пять минут, потому что подруга уговорила. А в итоге за три месяца я не только объясняюсь в барах Барселоны без гугл-переводчика, но и наконец поняла, о чём поёт Шакира в оригинале 😄 Юля — огонь, объясняет так, что даже моя бабушка бы разобралась. Единственный минус — теперь хочу переехать в Мадрид.»</p>
+                    <h4 class="review-author">Алина, 32 года</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- РАЗДЕЛ: РОЛИКИ С ВЕДУЩИМИ -->
+        <section class="video-section" id="videoBlock">
+            <h2 class="video-section-title">Юля <span>в соцсетях</span></h2>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-preview-box">
+                        <video id="videoTanya" class="video-thumb" poster="tanya1.png" style="width: 100%; height: 100%; object-fit: cover;" onclick="this.paused ? this.play() : this.pause();">
+                            <source src="doramasite.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                        <div class="video-card-play-btn"></div>
+                        <div class="video-player-overlay">
+                            <div class="video-progress-bar">
+                                <div id="progressTanya" class="video-progress-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-author">Путь к языку через дорамы</h3>
+                        <p class="video-item-title">Первый контакт</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-preview-box">
+                        <video id="videoTanya2" class="video-thumb" poster="tanya222.png" style="width: 100%; height: 100%; object-fit: cover;" onclick="this.paused ? this.play() : this.pause();">
+                            <source src="haosite.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                        <div class="video-card-play-btn"></div>
+                        <div class="video-player-overlay">
+                            <div class="video-progress-bar">
+                                <div id="progressTanya2" class="video-progress-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-author">Почему все китайцы хорошие</h3>
+                        <p class="video-item-title">Секреты языка</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-preview-box">
+                         <video id="videoTanya3" class="video-thumb" poster="tanya3.jpg" style="width: 100%; height: 100%; object-fit: cover;" onclick="this.paused ? this.play() : this.pause();">
+                            <source src="seasonsite.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                        <div class="video-card-play-btn"></div>
+                        <div class="video-player-overlay">
+                            <div class="video-progress-bar">
+                                <div id="progressTanya3" class="video-progress-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-author">Лучший месяц для поездки в Китай</h3>
+                        <p class="video-item-title">По мнению Тани</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-preview-box">
+                        <video id="videoTanya4" class="video-thumb" poster="tanya4.png" style="width: 100%; height: 100%; object-fit: cover;" onclick="this.paused ? this.play() : this.pause();">
+                            <source src="megaostrosite.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                        <div class="video-card-play-btn"></div>
+                        <div class="video-player-overlay">
+                            <div class="video-progress-bar">
+                                <div id="progressTanya4" class="video-progress-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-author">Мегаострая еда в Китае</h3>
+                        <p class="video-item-title">Что нужно говорить в ресторанах</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+        <!-- ==========================================================================
+             РАЗДЕЛ: ОФИЦИАЛЬНЫЙ БЛОК ОСНОВАТЕЛЯ (НИКИТА ТАМБОВЦЕВ)
+             ========================================================================== -->
+               <section class="founder-section" id="aboutUs">
+            <div class="founder-container">
+                
+                <!-- ЛЕВАЯ КАРТОЧКА: КОНТЕНТ МЕНЯЕТСЯ ПРЯМО ВНУТРИ НЕЁ -->
+                <div class="founder-quote-card">
+                    
+                    <!-- БЛОК 1: ДОСТИЖЕНИЯ ПРОЕКТА (Активен по умолчанию) -->
+                    <div class="founder-content-item active" id="founderContentQuote">
+                        <h3 class="achievements-main-title">Больше про Юлю</h3>
+                        <ul class="achievements-list-new">
+                            <li><span>1.</span> 15 лет преподает испанский, английский и русский языки </li>
+                            <li><span>2.</span> Путешествовала по Испании и Кубе, Португалии и много практиковалась с носителями</li>
+                            <li><span>3.</span> Была в командировке в Германии и жила по коучсерфингу у испанцев</li>
+                            <li><span>4.</span> Ведет встречи Один на один по запросу</li>
+                            <li><span>5.</span> Против учебников и зазубривания прописей до потери пульса</li>
+                        </ul>
+                    </div>
+
+                    <!-- БЛОК 2: ДОСТИЖЕНИЯ Юли (Скрыт по умолчанию) -->
+                    <div class="founder-content-item" id="founderContentAchievements">
+                        <ul class="achievements-list-new">
+                            <li><span>6.</span> Жалеет, что не выучила еще и португальский</li>
+                            <li><span>7.</span> Понимает, как говорить на испанском так, чтобы тебя поняли. Есть разница в книжном и разговорном испанском</li>
+                            <li><span>8.</span> Недавно присоединилась к Tea, но уже match по ценностям</li>
+                        </ul>
+                    </div>
+
+                    <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ -->
+                    <div class="founder-toggle-btn" id="founderToggleBtn">
+                        <span class="founder-btn-text">Дальше</span>
+                        <span class="founder-btn-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- СПРАВА: ПЕРСОНАЛЬНАЯ КАРТОЧКА НИКИТЫ -->
+                <div class="founder-profile-card">
+                    <div class="founder-img-box">
+                        <img src="julia2.jpg" alt="Юля Янушко" class="founder-photo" onerror="this.onerror=null; this.src='girl-and-kitty.png';">
+                    </div>
+                    <div class="founder-meta">
+                        <h3 class="founder-name">Юля Янушко</h3>
+                        <p class="founder-status">Ведущая</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             НОВЫЙ ЭЛЕМЕНТ: МОДАЛЬНОЕ ОКНО ДЛЯ ФОТО С НАГРАЖДЕНИЯ (POP-UP)
+             ========================================================================== -->
+        <div class="award-overlay" id="awardPopupOverlay">
+            <div class="award-popup-card">
+                <div class="award-popup-close" id="closeAwardPopup">&times;</div>
+                <!-- Замени award-photo.png на реальное имя файла твоей фотографии с церемонии -->
+                <img src="award-photo.png" alt="Церемония награждения T-Glory" class="award-popup-img" onerror="this.onerror=null; this.src='girl-and-kitty.png';">
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+             ФИНАЛЬНЫЙ ПРОМО-БЛОК: СКИДКА С МАТОВЫМ РАЗМЫТИЕМ (СТЕКЛО)
+             ========================================================================== -->
+        <section class="promo-section">
+            <div class="promo-bg-wrapper" style="background: url('promo-bg.png') no-repeat center center; background-size: cover;">
+                <div class="promo-glass-card">
+                    
+                    <div class="promo-left">
+                        <h2 class="promo-title">Получи <span>10%</span> скидку на поток с Юлей</h2>
+                        <p class="promo-description">Просто подпишись на наш Tg-канал и напиши в чат на сайте, либо в директ канала.<br>Скидка работает только при первой покупке.</p>
+                        <a href="https://t.me/teatalkshome" target="_blank" class="promo-btn">Подписаться</a>
+                    </div>
+                    </div>
+
+                                        <!-- СПРАВА: ЖИВОЙ ЦИФРОВОЙ ТАЙМЕР (БЕЗ ДНЕЙ) -->
+                    <div class="promo-countdown" id="promoTimer">
+                        <div class="countdown-block">
+                            <span class="countdown-number" id="timerHours">00</span>
+                            <span class="countdown-label">часов</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-block">
+                            <span class="countdown-number" id="timerMinutes">00</span>
+                            <span class="countdown-label">минуты</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-block">
+                            <span class="countdown-number" id="timerSeconds">00</span>
+                            <span class="countdown-label">секунды</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- ==========================================================================
+             НОВЫЙ РАЗДЕЛ: СТИЛЬНЫЙ ИНТЕРАКТИВНЫЙ FAQ (АККОРДЕОН)
+             ========================================================================== -->
+        <section class="faq-section" id="faq">
+            <p class="faq-subtitle">Отвечаем</p>
+            <h2 class="faq-title">Часто <span>задаваемые</span> вопросы</h2>
+            
+            <div class="faq-wrapper">
+                
+                <!-- ВОПРОС 1 -->
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3 class="faq-question">Подойдут ли потоки, если я совсем новичок и ничего не знаю?</h3>
+                        <div class="faq-icon-box">↓</div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-answer">
+                            — Юля организует встречи так, чтобы темы были понятны даже новичкам. При необходимости — разбивает на разные группы внутри потока. 
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВОПРОС 2 -->
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3 class="faq-question">В каком формате проходят встречи и сколько человек в группе?</h3>
+                        <div class="faq-icon-box">↓</div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-answer">
+                            — Они проходят в формате онлайн-созвонов на платформе Толк. В групповых языковых потоках занимается от 5 до 20 человек — это позволяет каждому быть услышанным и на протяжении всех трех месяцев сохранять крутой командный вайб. Еще есть раздел Один на один, где можно индивидуально встречаться с нашими ведущими.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВОПРОС 3 -->
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3 class="faq-question">Это можно назвать обучением?</h3>
+                        <div class="faq-icon-box">↓</div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-answer">
+                            — Нет, это разговорные клубы с обсуждением тем и ведущим. Мы не гарантируем повышение уровня и не выдаем сертификатов.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВОПРОС 4 -->
+                <div class="faq-item">
+                    <div class="faq-trigger">
+                        <h3 class="faq-question">Можно ли оплатить поток частями или оформить рассрочку?</h3>
+                        <div class="faq-icon-box">↓</div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-answer">
+                            — Да, конечно. При оплате ты можешь выбрать способ Долями от Т-Банка, заплатив 25% сразу, а остальное — в течение нескольких недель.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
         <!-- ==========================================================================
              НОВЫЙ РАЗДЕЛ: СТИЛЬНЫЙ И ЛАКОНИЧНЫЙ ПОДВАЛ (ФУТЕР)
              ========================================================================== -->
         <footer class="footer-section">
-              <div class="footer-container" style="display: flex !important; justify-content: center !important; gap: 180px !important; max-width: 1140px !important; margin: 0 auto !important; padding: 0 20px !important; box-sizing: border-box !important; width: 100% !important;">
+            <div class="footer-container" style="display: flex !important; justify-content: center !important; gap: 180px !important; max-width: 1140px !important; margin: 0 auto !important; padding: 0 20px !important; box-sizing: border-box !important; width: 100% !important;">
                 
                 <!-- ЛЕВАЯ КОЛОНКА: ЮРИДИЧЕСКИЙ БЛОК (ССЫЛКИ И РЕКВИЗИТЫ) -->
                 <div class="footer-left" style="width: auto !important; min-width: 0 !important; flex: 0 1 auto !important;">
                     <ul class="footer-docs-list">
-                        <!-- Выходим из Правил и заходим в Оферту -->
+                        <!-- Выходим из папки языка и заходим в папку Оферта -->
                         <li><a href="../Оферта/offer.html">Публичная оферта</a></li>
-                        <!-- Выходим из Правил и заходим в Соглашение -->
+                        <!-- Выходим из папки языка и заходим в папку Соглашение -->
                         <li><a href="../Соглашение/agreement.html">Пользовательское соглашение</a></li>
-                        <!-- Выходим из Правил и заходим в Политику -->
+                        <!-- Выходим из папки языка и заходим в папку Политика -->
                         <li><a href="../Политика/privacy.html">Политика конфиденциальности</a></li>
-                        <!-- Мы уже на этой странице, ставим заглушку -->
-                        <li><a href="javascript:void(0);">Правила использования</a></li>
+                        <!-- Выходим из папки языка и заходим в папку Правила -->
+                        <li><a href="../Правила/rules.html">Правила использования</a></li>
                     </ul>
                     
                     <div class="footer-requisites">
@@ -2365,62 +3186,110 @@
                 else if (touchEndX - touchStartX > swipeThreshold) { if (currentIndex > 0) currentIndex--; updateSlider(); }
             }
         }
-              // === ЛОГИКА 1.5: АВТОМАТИЧЕСКИЙ КАЛЕНДАРЬ ОПАДАЮЩЕЙ САКУРЫ (ИСПРАВЛЕНО: ПРОЦЕНТНОЕ СКАЛИРОВАНИЕ) ===
-        window.addEventListener('load', () => {
-            const container = document.getElementById('sakuraTreeContainer');
-            const leavesLeftEl = document.getElementById('leavesLeft');
-            const daysUntilStartEl = document.getElementById('daysUntilStart');
-            if (!container) return;
+        
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. НАСТРОЙКА ДАТЫ СТАРТА (Укажи свою, сейчас стоит 1 августа 2026)
+    const chinaStartDate = new Date(2027, 1, 1, 12, 0, 0); 
 
-            // Назначаем целевую дату старта курса — 1 сентября текущего года
-            const currentYear = new Date().getFullYear();
-            const startDate = new Date(currentYear, 6, 8); 
-            const today = new Date();
+    const bigNum = document.getElementById("dumplings-big-num");
+    const exactTimer = document.getElementById("china-exact-timer");
+    const plate = document.getElementById("plate-dumplings");
+    const mainPanda = document.getElementById("main-panda-char");
 
-            const timeDiff = startDate.getTime() - today.getTime();
-            let daysRemaining = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-            
-            if (daysRemaining < 0) daysRemaining = 0;
-            if (daysRemaining > 30) daysRemaining = 30; 
+    // Жестко настраиваем сам контейнер, чтобы он стал координатной сеткой
+    plate.style.position = "absolute";
+    plate.style.top = "-55px"; /* Опускаем всю кучу ровно на поверхность тарелки */
+    plate.style.left = "50%";
+    plate.style.transform = "translateX(-50%)";
+    plate.style.width = "220px";
+    plate.style.height = "100px";
+    plate.style.display = "block";
 
-            const activeLeavesCount = daysRemaining;
+    let previousDays = -1;
 
-            if (leavesLeftEl) leavesLeftEl.textContent = activeLeavesCount;
-            if (daysUntilStartEl) daysUntilStartEl.textContent = daysRemaining;
+    function renderChinaCalendar() {
+        const timeNow = new Date();
+        const diffTime = chinaStartDate - timeNow;
 
-            // ИСПРАВЛЕНО: Перевели координаты из жестких пикселей (px) в проценты (%).
-            // Теперь лепестки привязаны к картинке намертво на любых смартфонах!
-            const leafCoordinates = [
-                {x: 23, y: 22}, {x: 28, y: 17}, {x: 32, y: 21}, {x: 38, y: 15}, {x: 42, y: 24},
-                {x: 46, y: 18}, {x: 51, y: 23}, {x: 55, y: 13}, {x: 60, y: 27}, {x: 64, y: 19},
-                {x: 25, y: 32}, {x: 30, y: 28}, {x: 35, y: 34}, {x: 40, y: 30}, {x: 45, y: 37},
-                {x: 50, y: 33}, {x: 54, y: 39}, {x: 59, y: 29}, {x: 63, y: 36}, {x: 68, y: 26},
-                {x: 27, y: 44}, {x: 33, y: 41}, {x: 38, y: 47}, {x: 43, y: 42}, {x: 48, y: 49},
-                {x: 52, y: 43}, {x: 57, y: 52}, {x: 62, y: 46}, {x: 66, y: 48}, {x: 71, y: 38}
-            ];
+        if (diffTime <= 0) {
+            bigNum.innerHTML = "0";
+            exactTimer.innerHTML = "ПОТОК СТАРТОВАЛ!";
+            exactTimer.style.color = "#10B981";
+            plate.innerHTML = "<span style='color: #A3A6B4; font-size: 13px; font-weight:600; display:block; text-align:center; padding-top:40px;'>Все побеги съедены!</span>";
+            mainPanda.innerHTML = "😋"; 
+            return;
+        }
 
-            // Генерируем лепестки
-            for (let i = 0; i < 30; i++) {
-                const leaf = document.createElement('div');
-                leaf.className = 'tree-leaf-vector';
-                
-                const coords = leafCoordinates[i] || {x: 50, y: 40};
-                
-                // ИСПРАВЛЕНО: Позиционируем через проценты (%) вместо пикселей
-                leaf.style.left = coords.x + '%';
-                leaf.style.top = coords.y + '%';
+        const daysLeft = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        const hoursLeft = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesLeft = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsLeft = Math.floor((diffTime % (1000 * 60)) / 1000);
 
-                // Если по дням лепесток уже должен опасть — уводим его вниз плашки на землю
-                if (i >= activeLeavesCount) {
-                    leaf.classList.add('fallen');
-                    // Разбрасываем лепестки по земле в процентах
-                    leaf.style.top = Math.floor(Math.random() * (96 - 88) + 88) + '%';
-                    leaf.style.left = Math.floor(Math.random() * (85 - 15) + 15) + '%';
-                }
+        const currentDumplingsCount = daysLeft + 1;
+        bigNum.innerHTML = currentDumplingsCount;
+        exactTimer.innerHTML = `${daysLeft}д : ${hoursLeft}ч : ${minutesLeft}м : ${secondsLeft}с`;
 
-                container.appendChild(leaf);
+        if (previousDays !== currentDumplingsCount) {
+            if (previousDays !== -1 && currentDumplingsCount < previousDays) {
+                mainPanda.style.animation = "none";
+                setTimeout(() => { 
+                    mainPanda.style.animation = "panda-bite 0.7s ease";
+                    mainPanda.innerHTML = "😮";
+                }, 15);
+                setTimeout(() => { 
+                    mainPanda.innerHTML = "🐂"; 
+                    mainPanda.style.animation = "panda-float 4s ease-in-out infinite"; 
+                }, 715);
             }
-        });
+
+            // МАТЕМАТИЧЕСКОЕ СТРОИТЕЛЬСТВО ПИРАМИДЫ ПО КООРДИНАТАМ
+            plate.innerHTML = "";
+            
+            // Константы для шага сетки пирамиды
+            const itemWidth = 24;  // Ширина одного побега
+            const rowHeight = 16;  // Расстояние между слоями по вертикали
+            const startY = 70;     // Начальная точка нижнего ряда (уровень стола)
+            
+            let dumplingIndex = 0;
+            
+            // Наш строгий план слоев: 5 рядов (в нижнем 9 штук, выше 7, 5, 3, 1)
+            // Используем Array.of() для безопасности текстового движка
+            const layerSizes = Array.of(9, 7, 5, 3, 1); 
+            
+            for (let row = 0; row < layerSizes.length; row++) {
+                const countInRow = layerSizes[row];
+                
+                // Высчитываем начальный левый отступ для центровки текущего ряда
+                const rowWidth = countInRow * itemWidth - (countInRow - 1) * 6;
+                const startX = (220 - rowWidth) / 2;
+                
+                for (let col = 0; col < countInRow; col++) {
+                    if (dumplingIndex >= currentDumplingsCount) break;
+                    
+                    const d = document.createElement("span");
+                    d.className = "single-dumpling";
+                    d.innerHTML = "🌿";
+                    
+                    // Абсолютное позиционирование каждого пельмешка
+                    d.style.position = "absolute";
+                    // Рассчитываем X с небольшим нахлестом в 6px для плотности кучи
+                    d.style.left = (startX + col * (itemWidth - 6)) + "px";
+                    // Рассчитываем Y (каждый следующий ряд поднимается выше предыдущего)
+                    d.style.top = (startY - row * rowHeight) + "px";
+                    d.style.margin = "0";
+                    d.style.fontSize = "24px";
+                    
+                    plate.appendChild(d);
+                    dumplingIndex++;
+                }
+            }
+            previousDays = currentDumplingsCount;
+        }
+    }
+
+    renderChinaCalendar();
+    setInterval(renderChinaCalendar, 1000);
+});
 
         // === ЛОГИКА 2: ВТОРОЙ СЛАЙДЕР ===
         const tTrack = document.getElementById('teachersSliderTrack');
@@ -2503,8 +3372,10 @@
             moveButterfliesRandomly();
             const gif = document.querySelector('.butterflies-gif');
             if (gif) gif.addEventListener('mouseenter', moveButterfliesRandomly);
-            linkVideoToProgressBar('videoPolina', 'progressPolina');
             linkVideoToProgressBar('videoTanya', 'progressTanya');
+            linkVideoToProgressBar('videoTanya2', 'progressTanya2');
+linkVideoToProgressBar('videoTanya3', 'progressTanya3');
+linkVideoToProgressBar('videoTanya4', 'progressTanya4');
             updateTeachersSlider();
 
             const founderToggleBtn = document.getElementById('founderToggleBtn');
@@ -2523,7 +3394,7 @@
                     } else {
                         founderContentAchievements.classList.remove('active');
                         founderContentQuote.classList.add('active');
-                        if (founderBtnText) founderBtnText.textContent = 'Достижения';
+                        if (founderBtnText) founderBtnText.textContent = 'Дальше';
                     }
                 });
             }
@@ -2715,39 +3586,429 @@ window.replainSettings = { id: '77b3e2cb-c3e1-458a-a12d-c1dc20c0bd76' };
 var x=document.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);
 })('https://widget.replain.cc/dist/client.js');
 </script>
-<!-- ==========================================================================
-     ИНТЕГРАЦИЯ ОПЛАТЫ Т-БАНК (ШАГ 1: Подключение скрипта)
-     ========================================================================== -->
-<script src="https://integrationjs.t-static.ru/integration.js" onload="onPaymentIntegrationLoad()" async></script>
+<!-- МОДАЛЬНОЕ ОКНО ЛИСТА ОЖИДАНИЯ -->
+<div id="waitlist-overlay" onclick="closeWaitlistModal()" style="position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background: rgba(26, 35, 86, 0.5) !important; z-index: 9999991 !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 0 !important; pointer-events: none !important; transition: opacity 0.3s ease !important; backdrop-filter: blur(12px) !important; box-sizing: border-box !important;">
+    
+    <div id="waitlist-content" onclick="event.stopPropagation()" style="position: relative !important; width: 450px !important; max-width: 95% !important; background: #ffffff !important; padding: 35px 30px !important; border-radius: 32px !important; box-shadow: 0 35px 80px rgba(26, 35, 86, 0.2) !important; transform: scale(0.85) translateY(20px) !important; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important; box-sizing: border-box !important; text-align: left !important;">
+        
+        <!-- Крестик закрытия -->
+        <div onclick="closeWaitlistModal()" style="position: absolute !important; top: 25px !important; right: 25px !important; width: 36px !important; height: 36px !important; background: #F4F5F9 !important; color: #1A2356 !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 20px !important; font-weight: bold !important; cursor: pointer !important; user-select: none;">×</div>
+        
+        <!-- Шапка с авто-языком -->
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid rgba(26,35,86,0.06);">
+            <div style="width: 55px; height: 55px; border-radius: 50%; overflow: hidden; border: 2px solid #1A2356; background: #E6C594; flex-shrink: 0;">
+                <img id="wl-teacher-img" src="" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div>
+                <div style="font-size: 13px; font-weight: 700; color: #FFB020; text-transform: uppercase; letter-spacing: 0.5px;">Лист ожидания</div>
+                <h4 id="wl-teacher-name" style="font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 800; color: #1A2356; margin: 0; letter-spacing: -0.5px;"></h4>
+                <div id="wl-language-display" style="font-size: 13px; font-weight: 600; color: #5E6282; margin-top: 4px;"></div>
+            </div>
+        </div>
 
+        <!-- Упрощенная форма только с почтой -->
+        <form onsubmit="submitWaitlistForm(event)">
+            <label style="font-size: 14px; font-weight: 800; color: #1A2356; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Твоя почта для связи</label>
+            <input type="email" id="wl-email" placeholder="example@mail.com" required style="width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(26,35,86,0.15); font-size: 14px; font-weight: 600; font-family: 'Poppins', sans-serif; color: #1A2356; outline: none; background: #F8F9FC; margin-bottom: 25px; box-sizing: border-box;">
+            
+            <button type="submit" style="width: 100%; background: #1A2356; color: #ffffff; border: none; font-size: 16px; font-weight: 700; padding: 16px; border-radius: 16px; cursor: pointer; box-shadow: 0 6px 20px rgba(26,35,86,0.15); transition: all 0.3s ease;" onmouseover="this.style.background='#FFB020'; this.style.color='#1A2356';" onmouseout="this.style.background='#1A2356'; this.style.color='#ffffff';">
+                Записаться в лист ожидания
+            </button>
+        </form>
+    </div>
+</div>
 <script>
-  // КОНФИГУРАЦИЯ Т-БАНКА
-  const initConfig = {
-    // ВСТАВЬ СЮДА СВОЙ TerminalKey из личного кабинета Т-Банка (например, '1234567890DEMO')
-    terminalKey: '1748129314292DEMO', 
-    product: 'eacq',
-    features: {
-      payment: {},      // Модуль кнопок оплаты
-      iframe: {},       // Модуль для открытия формы оплаты в iframe (то, что нам нужно)
-      addcard: {
-        iframe: {},     // Модуль привязки карты
-      },
-      preinit: {
-        iframe: {}      // Модуль предплатежной формы
-      }
-    }
-  };
+// ==========================================================================
+// ДВИЖОК ЛИСТА ОЖИДАНИЯ (УПРОЩЕННЫЙ)
+// ==========================================================================
+let waitlistTeacher = "";
+let waitlistLanguage = "";
+const WL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4th92E8n3TrCJ5FNFNi4KzlvYDM48vvJBX3BLlENqBNA87cOFwydor3CWZTKs8UZDXQ/exec"; // Вставь свой URL
+const WL_BOT_TOKEN = "8817012587:AAH6vIR5niqxtVz6jhPstL4Ni6uHMtMKTpg";
+const WL_CHAT_ID = "311593316";
 
-  // Функция инициализации, которая вызовется автоматически после загрузки скрипта
-  function onPaymentIntegrationLoad() {
-    PaymentIntegration.init(initConfig)
-      .then(() => {
-        console.log('✅ Виджет Т-Банка успешно инициализирован');
-      })
-      .catch((error) => {
-        console.error('❌ Ошибка инициализации виджета Т-Банка:', error);
-      });
-  }
+window.openWaitlistModal = function(teacherName, teacherImg, language) {
+    waitlistTeacher = teacherName;
+    waitlistLanguage = language || "Не указан";
+    
+    document.getElementById("wl-teacher-name").innerText = teacherName;
+    document.getElementById("wl-language-display").innerText = "Язык: " + waitlistLanguage;
+    
+    const img = document.getElementById("wl-teacher-img");
+    if (img) {
+        img.src = teacherImg;
+        img.onerror = function() { this.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(teacherName) + '&background=E6C594&color=1A2356'; };
+    }
+    
+    const overlay = document.getElementById("waitlist-overlay");
+    const content = document.getElementById("waitlist-content");
+    if (overlay && content) {
+        overlay.style.pointerEvents = "auto";
+        overlay.style.opacity = "1";
+        content.style.transform = "scale(1) translateY(0)";
+    }
+};
+
+window.closeWaitlistModal = function() {
+    const overlay = document.getElementById("waitlist-overlay");
+    const content = document.getElementById("waitlist-content");
+    if (overlay && content) {
+        overlay.style.pointerEvents = "none";
+        overlay.style.opacity = "0";
+        content.style.transform = "scale(0.85) translateY(20px)";
+    }
+};
+
+window.submitWaitlistForm = function(event) {
+    event.preventDefault();
+    const emailInput = document.getElementById("wl-email").value.trim();
+    
+    if (!emailInput) {
+        alert("Пожалуйста, укажи свою почту!");
+        return;
+    }
+
+    const submitBtn = event.target.querySelector("button[type='submit']");
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = "Отправляем..."; }
+
+    // 1. Отправка в Telegram
+    const textMessage = `🔥 НОВАЯ ЗАЯВКА В ЛИСТ ОЖИДАНИЯ!\n👤 Ведущий: ${waitlistTeacher}\n🌐 Язык: ${waitlistLanguage}\n✉️ Почта: ${emailInput}\n📄 Страница: ${window.location.href}`;
+    const telegramUrl = `https://api.telegram.org/bot${WL_BOT_TOKEN}/sendMessage?chat_id=${WL_CHAT_ID}&text=${encodeURIComponent(textMessage)}`;
+    fetch(telegramUrl).catch(e => console.log("Ошибка ТГ:", e));
+
+    // 2. Отправка в Google Таблицу
+    const waitlistData = { 
+        type: "waitlist",
+        teacher: waitlistTeacher, 
+        language: waitlistLanguage, 
+        email: emailInput, 
+        page: window.location.href,
+        name: emailInput 
+    };
+    
+    fetch(WL_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(waitlistData)
+    })
+    .then(() => {
+        alert(`🎉 Готово! Ты в листе ожидания. Мы напишем на ${emailInput}, как только освободится место!`);
+        closeWaitlistModal();
+        document.getElementById("wl-email").value = "";
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Записаться в лист ожидания"; }
+    })
+    .catch(err => {
+        alert("Ошибка сети. Попробуй еще раз или напиши нам напрямую!");
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Записаться в лист ожидания"; }
+    });
+};
+</script>
+<script>
+// ==========================================================================
+// СЕНЬОРСКИЙ АДАПТИВ БЛОКА ОПЛАТЫ (JavaScript-подход)
+// ==========================================================================
+(function() {
+    'use strict';
+    
+    // Функция применения мобильных стилей
+    function applyMobilePaymentStyles() {
+        const isMobile = window.innerWidth <= 768;
+        const isSmallMobile = window.innerWidth <= 480;
+        
+        // Находим секцию оплаты
+        const paymentSection = document.querySelector('.payment-section');
+        if (!paymentSection) return;
+        
+        // Находим все колонки внутри flex-контейнера
+        const flexContainer = paymentSection.querySelector('div[style*="display: flex"]');
+        if (!flexContainer) return;
+        
+        const columns = flexContainer.children;
+        const leftColumn = columns[0];  // Текст + таймер
+        const rightColumn = columns[1]; // Оранжевая форма
+        
+        if (isMobile) {
+            // === ЛЕВАЯ КОЛОНКА ===
+            if (leftColumn) {
+                leftColumn.style.flex = '1 1 100%';
+                leftColumn.style.minWidth = '100%';
+                
+                // Уменьшаем заголовок
+                const h2 = leftColumn.querySelector('h2');
+                if (h2) h2.style.fontSize = isSmallMobile ? '22px' : '26px';
+                
+                // Уменьшаем параграфы
+                const paragraphs = leftColumn.querySelectorAll('p');
+                paragraphs.forEach(p => {
+                    p.style.fontSize = isSmallMobile ? '13px' : '14px';
+                    p.style.marginBottom = '12px';
+                });
+                
+                // Уменьшаем логотипы платежных систем
+                const logosDiv = leftColumn.querySelector('div[style*="margin-bottom: 25px"]');
+                if (logosDiv) {
+                    const spans = logosDiv.querySelectorAll('span');
+                    spans.forEach(span => span.style.fontSize = '13px');
+                }
+                
+                // Перестраиваем таймер в сетку 2x2
+                const timerContainer = leftColumn.querySelector('div[style*="display: flex"][style*="gap: 15px"]');
+                if (timerContainer) {
+                    timerContainer.style.display = 'grid';
+                    timerContainer.style.gridTemplateColumns = 'repeat(2, 1fr)';
+                    timerContainer.style.gap = '8px';
+                    timerContainer.style.maxWidth = '260px';
+                    timerContainer.style.flexWrap = 'nowrap';
+                    
+                    // Уменьшаем блоки таймера
+                    const timerBlocks = timerContainer.querySelectorAll('div[style*="background: #ffffff"]');
+                    timerBlocks.forEach(block => {
+                        block.style.padding = '10px 6px';
+                        block.style.minWidth = 'auto';
+                        
+                        // Уменьшаем цифры
+                        const numSpan = block.querySelector('span[style*="font-size: 48px"]');
+                        if (numSpan) numSpan.style.fontSize = isSmallMobile ? '24px' : '28px';
+                        
+                        // Уменьшаем подписи
+                        const labelSpan = block.querySelector('span[style*="font-size: 13px"]');
+                        if (labelSpan) labelSpan.style.fontSize = '10px';
+                    });
+                }
+            }
+            
+            // === ПРАВАЯ КОЛОНКА (ОРАНЖЕВАЯ ФОРМА) ===
+            if (rightColumn) {
+                // КЛЮЧЕВОЕ: Меняем фиксированную ширину на 100%
+                rightColumn.style.flex = '1 1 100%';
+                rightColumn.style.maxWidth = '100%';
+                rightColumn.style.width = '100%';
+                rightColumn.style.padding = isSmallMobile ? '0 5px' : '0 10px';
+                rightColumn.style.boxSizing = 'border-box';
+                
+                // Уменьшаем оранжевую карточку
+                const orangeCard = rightColumn.querySelector('div[style*="background: linear-gradient"]');
+                if (orangeCard) {
+                    orangeCard.style.padding = isSmallMobile ? '18px 12px' : '20px 15px';
+                    
+                    // Уменьшаем цену
+                    const priceDiv = orangeCard.querySelector('div[style*="font-size: 36px"]');
+                    if (priceDiv) {
+                        priceDiv.style.fontSize = isSmallMobile ? '20px' : '22px';
+                        priceDiv.style.marginBottom = '15px';
+                    }
+                    
+                    // Уменьшаем поле ввода
+                    const emailInput = orangeCard.querySelector('#customerEmail');
+                    if (emailInput) {
+                        emailInput.style.padding = '12px 14px';
+                        emailInput.style.fontSize = '13px';
+                    }
+                    
+                    // Уменьшаем кнопку
+                    const payButton = orangeCard.querySelector('#payButton');
+                    if (payButton) {
+                        payButton.style.padding = '14px';
+                        payButton.style.fontSize = '14px';
+                    }
+                    
+                    // Уменьшаем текст согласия
+                    const agreementDiv = orangeCard.querySelector('div[style*="font-size: 12px"]');
+                    if (agreementDiv) {
+                        agreementDiv.style.fontSize = '10px';
+                        agreementDiv.style.lineHeight = '1.4';
+                    }
+                }
+            }
+            
+            // Уменьшаем общие отступы секции
+            paymentSection.style.padding = isSmallMobile ? '20px 0' : '30px 0';
+            
+        } else {
+            // === ДЕСКТОП: Возвращаем оригинальные стили ===
+            if (leftColumn) {
+                leftColumn.style.flex = '1';
+                leftColumn.style.minWidth = '320px';
+                
+                const h2 = leftColumn.querySelector('h2');
+                if (h2) h2.style.fontSize = '42px';
+                
+                const paragraphs = leftColumn.querySelectorAll('p');
+                paragraphs.forEach(p => {
+                    p.style.fontSize = '16px';
+                    p.style.marginBottom = '';
+                });
+                
+                const timerContainer = leftColumn.querySelector('div[style*="display: flex"][style*="gap: 15px"]');
+                if (timerContainer) {
+                    timerContainer.style.display = 'flex';
+                    timerContainer.style.gridTemplateColumns = '';
+                    timerContainer.style.gap = '15px';
+                    timerContainer.style.maxWidth = '';
+                    timerContainer.style.flexWrap = 'wrap';
+                    
+                    const timerBlocks = timerContainer.querySelectorAll('div[style*="background: #ffffff"]');
+                    timerBlocks.forEach(block => {
+                        block.style.padding = '20px 15px';
+                        block.style.minWidth = '80px';
+                        
+                        const numSpan = block.querySelector('span[style*="font-size: 48px"]');
+                        if (numSpan) numSpan.style.fontSize = '48px';
+                        
+                        const labelSpan = block.querySelector('span[style*="font-size: 13px"]');
+                        if (labelSpan) labelSpan.style.fontSize = '13px';
+                    });
+                }
+            }
+            
+            if (rightColumn) {
+                rightColumn.style.flex = '0 0 400px';
+                rightColumn.style.maxWidth = '400px';
+                rightColumn.style.width = '';
+                rightColumn.style.padding = '';
+                rightColumn.style.boxSizing = '';
+                
+                const orangeCard = rightColumn.querySelector('div[style*="background: linear-gradient"]');
+                if (orangeCard) {
+                    orangeCard.style.padding = '35px';
+                    
+                    const priceDiv = orangeCard.querySelector('div[style*="font-size: 36px"]');
+                    if (priceDiv) {
+                        priceDiv.style.fontSize = '36px';
+                        priceDiv.style.marginBottom = '30px';
+                    }
+                    
+                    const emailInput = orangeCard.querySelector('#customerEmail');
+                    if (emailInput) {
+                        emailInput.style.padding = '16px 20px';
+                        emailInput.style.fontSize = '16px';
+                    }
+                    
+                    const payButton = orangeCard.querySelector('#payButton');
+                    if (payButton) {
+                        payButton.style.padding = '18px';
+                        payButton.style.fontSize = '16px';
+                    }
+                    
+                    const agreementDiv = orangeCard.querySelector('div[style*="font-size: 12px"]');
+                    if (agreementDiv) {
+                        agreementDiv.style.fontSize = '12px';
+                        agreementDiv.style.lineHeight = '1.6';
+                    }
+                }
+            }
+            
+            paymentSection.style.padding = '80px 0';
+        }
+    }
+    
+    // Применяем стили при загрузке
+    applyMobilePaymentStyles();
+    
+    // Применяем стили при изменении размера окна
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(applyMobilePaymentStyles, 100);
+    });
+})();
+</script>
+<script>
+// ==========================================================================
+// ТАЙМЕР ОБРАТНОГО ОТСЧЁТА БЛОКА ОПЛАТЫ
+// ==========================================================================
+document.addEventListener("DOMContentLoaded", function() {
+    // ⚠️ УСТАНОВИ СВОЮ ДАТУ ОКОНЧАНИЯ НАБОРА
+    // Формат: new Date(год, месяц-1, день, часы, минуты, секунды)
+    // Пример: 27 сентября 2026 = new Date(2026, 8, 27, 23, 59, 59)
+    const paymentEndDate = new Date(2027, 1, 27, 23, 59, 59);
+    
+    function updatePaymentTimer() {
+        const now = new Date().getTime();
+        const distance = paymentEndDate - now;
+        
+        if (distance < 0) {
+            document.getElementById("pay-days").innerText = "00";
+            document.getElementById("pay-hours").innerText = "00";
+            document.getElementById("pay-minutes").innerText = "00";
+            document.getElementById("pay-seconds").innerText = "00";
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById("pay-days").innerText = String(days).padStart(2, '0');
+        document.getElementById("pay-hours").innerText = String(hours).padStart(2, '0');
+        document.getElementById("pay-minutes").innerText = String(minutes).padStart(2, '0');
+        document.getElementById("pay-seconds").innerText = String(seconds).padStart(2, '0');
+    }
+    
+    updatePaymentTimer();
+    setInterval(updatePaymentTimer, 1000);
+});
+</script>
+<script>
+// ==========================================================================
+// УПРОЩЁННАЯ ОПЛАТА: EMAIL В ТАБЛИЦУ + ПЕРЕХОД ПО СТАТИЧНОЙ ССЫЛКЕ
+// ==========================================================================
+async function initiatePayment(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('customerEmail').value.trim();
+    const payButton = document.getElementById('payButton');
+    
+    if (!email) {
+        alert('Пожалуйста, введите ваш email');
+        return;
+    }
+
+    payButton.disabled = true;
+    payButton.innerText = 'Отправляем...';
+
+    // ⚠️ ВСТАВЬ СЮДА СВОЙ URL GOOGLE APPS SCRIPT
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbw4th92E8n3TrCJ5FNFNi4KzlvYDM48vvJBX3BLlENqBNA87cOFwydor3CWZTKs8UZDXQ/exec";
+
+    // ⚠️ ВСТАВЬ СЮДА СВОЮ СТАТИЧНУЮ ССЫЛКУ НА ОПЛАТУ ИЗ ЛК Т-БАНКА
+    const TBANK_LINK = "https://paylink.tbank.ru/f2328e91-341a-4e22-bf67-b64e993f10fe";
+
+    try {
+        // 1. Отправляем email в Google Таблицу (на лист "Платежи")
+        await fetch(GAS_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'payment',
+                type: 'payment',
+                email: email,
+                amount: 660000,
+                description: 'Оплата потока с Юлей (испанский)',
+                page: 'spanish.html'
+            })
+        });
+
+        // 2. Открываем статичную ссылку оплаты Т-Банка в новой вкладке
+        window.open(TBANK_LINK, '_blank');
+
+        // 3. Сообщение пользователю
+        alert('🧡 Cool! Страница оплаты открыта в новой вкладке.\n\nПосле оплаты проверь почту — в течение дня пришлём письмо с инструкциями.');
+        
+        // 4. Возвращаем кнопку и очищаем поле
+        payButton.disabled = false;
+        payButton.innerText = 'Оплатить';
+        document.getElementById('customerEmail').value = '';
+
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка. Попробуй ещё раз или напиши нам в Telegram.');
+        payButton.disabled = false;
+        payButton.innerText = 'Оплатить';
+    }
+}
 </script>
 </body>
 </html>
