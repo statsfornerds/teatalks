@@ -2346,17 +2346,20 @@
         margin-top: auto !important;
     }
     .btn-book-action {
-        flex: 1 !important;
-        text-decoration: none !important;
-        box-sizing: border-box !important;
-        font-size: 14px !important;
-        font-weight: 700 !important;
-        padding: 14px 10px !important;
-        border-radius: 14px !important;
-        text-align: center !important;
-        transition: all 0.3s ease !important;
-        white-space: nowrap !important;
-    }
+    flex: 1 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 14px 10px !important;
+    border-radius: 14px !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
     @media (max-width: 768px) {
         .teachers-grid-layout { grid-template-columns: 1fr; gap: 20px; }
         .booking-buttons-box { flex-direction: column !important; gap: 8px !important; }
@@ -2409,7 +2412,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 status: "Ведущий из Китая", 
                 img: "jason.jpg", 
                 tags: ["Постановка тонов", "Бизнес-китайский", "Учился в Москве"], 
-                btnHourText: "1 час / цена обговаривается",
+                btnHourText: "1 час / по договоренности",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Китайский/chinese.html",
@@ -2444,16 +2447,15 @@ document.addEventListener("DOMContentLoaded", function() {
         ],
         es: [
             { 
-                name: "Карлос Мендес", 
-                status: "Ведущий из Мадрида", 
-                img: "carlos.png",
-                hidden: true, 
-                tags: ["Живая практика", "Харизма", "Разбор сериалов"], 
-                btnHourText: "Занятие 1 час",
+                name: "Юля Янушко", 
+                status: "Ведущая", 
+                img: "julia2.jpg",
+                tags: ["15 лет опыта", "Была в Испании и на Кубе", "Живой язык"], 
+                btnHourText: "45 мин. / 1 600 р.",
                 btnStreamText: "Поток 24 часа",
                 linkHour: "https://t.me", 
                 linkStream: "../Испанский/spanish.html",
-                facts: "• Профессиональный филолог из Мадрида<br>• Заряжает испанской энергетикой с первых минут занятия<br>• Разбирает тонкости разговорной речи на основе топовых сериалов Netflix"
+                facts: "Привет! Это Юля. 15 лет я преподаю испанский, английский и русский. Успела поработать в международной компании, много путешествовала по испаноязычным странам и общалась с носителями. Хочу сделать так, чтобы ты изучал язык в удольствие :)"
             }
         ]
     };
@@ -2568,7 +2570,7 @@ document.addEventListener("DOMContentLoaded", function() {
     let globalBookedSlots = []; // Массив для хранения занятых слотов из сети
 
     // Ссылка на твой развернутый Google Web App (скрипт таблицы)
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzShcqDCDakulBLkqERdw9OaXZJhYrSi1mjyQcFPl-Lme6FCs3aKwvNSdfg2yzFyKXt0w/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4th92E8n3TrCJ5FNFNi4KzlvYDM48vvJBX3BLlENqBNA87cOFwydor3CWZTKs8UZDXQ/exec";
 
     // Функция загрузки занятых слотов из Гугл Таблицы (чтобы видели ВСЕ пользователи)
     function loadBookedSlotsFromServer() {
@@ -2704,69 +2706,57 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // ФУНКЦИЯ ОТПРАВКИ И ЗАПИСИ В ОНЛАЙН БАЗУ ГУГЛ-ТАБЛИЦ
     window.submitBookingForm = function(event) {
-        event.preventDefault();
-        
-        const tgInput = document.getElementById("booking-tg").value.trim();
-        const emailInput = document.getElementById("booking-email").value.trim();
-        
-        if (!selectedDateStr || !selectedTimeStr) {
-            alert("Пожалуйста, выберите дату и время встречи!");
-            return;
-        }
-        if (!tgInput || !emailInput) {
-            alert("Пожалуйста, заполните ваш Telegram и Email!");
-            return;
-        }
-
-        // Кнопка отправки блокируется во избежание дублей
-        const submitBtn = event.target.querySelector("button[type='submit']");
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = "Запись..."; }
-        
-        // Данные для отправки в Гугл Таблицу
-        const bookingData = {
-            teacher: currentSelectedTeacher,
-            date: selectedDateStr,
-            time: selectedTimeStr,
-            tg: tgInput,
-            email: emailInput
-        };
-
-        // ТЕЛЕГРАМ-БОТ ПОДСТРАХОВКА (Параллельная отправка сообщения)
-        const BOT_TOKEN = "8817012587:AAH6vIR5niqxtVz6jhPstL4Ni6uHMtMKTpg"; 
-        const CHAT_ID = "311593316";     
-        
-        // Сначала железно создаем текст сообщения
-        const textMessage = `🎯 ОДИН НА ОДИН: НОВАЯ ЗАПИСЬ В БАЗЕ!\n\n` +
-                            `👤 Ведущий: ${currentSelectedTeacher}\n` +
-                            `📅 Дата: ${selectedDateStr}\n` +
-                            `⏰ Время: ${selectedTimeStr}\n` +
-                            `📱 Клиент: ${tgInput}\n` +
-                            `✉️ Email: ${emailInput}`;
-
-        // Только ПОСЛЕ этого упаковываем его в правильную ссылку api.telegram.org
-        const telegramUrl = `https://telegram.org{BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(textMessage)}`;
-        
-        // Отправляем прямой пуленепробиваемый запрос
-        fetch(telegramUrl).catch(e => console.log("Ошибка ТГ:", e));
-
-        // ИСПРАВЛЕНО: Сохраняем слот в общую онлайн-таблицу через POST-запрос
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors", // Предотвращает ошибки кросс-доменных политик браузера
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(bookingData)
-        })
-        .then(() => {
-            alert(`🎉 Успешно забронировано! Время ${selectedTimeStr} на дату ${selectedDateStr} занято вами. Ведущий свяжется с вами!`);
-            closeBookingCalendar();
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Подтвердить и записаться"; }
-            switchLanguageTab(document.querySelector(".lang-tab.active").id.replace("tab-", ""));
-        })
-        .catch(err => {
-            alert("Произошла ошибка при отправке в онлайн-базу. Попробуйте еще раз!");
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Подтвердить и записаться"; }
-        });
+    event.preventDefault();
+    const tgInput = document.getElementById("booking-tg").value.trim();
+    const emailInput = document.getElementById("booking-email").value.trim();
+    if (!selectedDateStr || !selectedTimeStr) {
+        alert("Пожалуйста, выберите дату и время встречи!");
+        return;
+    }
+    if (!tgInput || !emailInput) {
+        alert("Пожалуйста, заполните ваш Telegram и Email!");
+        return;
+    }
+    const submitBtn = event.target.querySelector("button[type='submit']");
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = "Запись..."; }
+    
+    // Данные для отправки в Гугл Таблицу
+    const bookingData = {
+        type: "booking",  // ← ДОБАВЛЕНО: тип для скрипта
+        teacher: currentSelectedTeacher,
+        date: selectedDateStr,
+        time: selectedTimeStr,
+        tg: tgInput,
+        email: emailInput
     };
+    
+    // ТЕЛЕГРАМ-БОТ (ИСПРАВЛЕН URL!)
+    const BOT_TOKEN = "8817012587:AAH6vIR5niqxtVz6jhPstL4Ni6uHMtMKTpg";
+    const CHAT_ID = "311593316";
+    const textMessage = `🎯 ОДИН НА ОДИН: НОВАЯ ЗАПИСЬ!\n👤 Ведущий: ${currentSelectedTeacher}\n📅 Дата: ${selectedDateStr}\n⏰ Время: ${selectedTimeStr}\n📱 Клиент: ${tgInput}\n✉️ Email: ${emailInput}`;
+    
+    // ИСПРАВЛЕНО: правильный URL Telegram API
+    const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(textMessage)}`;
+    fetch(telegramUrl).catch(e => console.log("Ошибка ТГ:", e));
+    
+    // Сохраняем слот в таблицу
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData)
+    })
+    .then(() => {
+        alert(`🎉 Успешно забронировано! Время ${selectedTimeStr} на дату ${selectedDateStr} занято вами. Ведущий свяжется с вами!`);
+        closeBookingCalendar();
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Подтвердить и записаться"; }
+        switchLanguageTab(document.querySelector(".lang-tab.active").id.replace("tab-", ""));
+    })
+    .catch(err => {
+        alert("Произошла ошибка при отправке. Попробуйте еще раз!");
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Подтвердить и записаться"; }
+    });
+};
 
     switchLanguageTab('gb');
 });
